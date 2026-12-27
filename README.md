@@ -1,0 +1,58 @@
+# Data Format Converter (`Data_Format_Converter`)
+
+A schema-aware Node.js data exchange pipeline for converting and validating **XML**, **JSON**, and **YAML** payloads against `schema/players.xsd`. It includes a centralized conversion engine, a CLI with safe-overwrite guards, round-trip verification tests, and a minimalist white/black web interface.
+
+## Overview
+
+In data exchange workflows, naive syntax conversion between XML, JSON, and YAML often loses structural fidelity (such as attributes, arrays, and numeric/date types) or silently accepts malformed documents. This project enforces **XSD validation as a mandatory gatekeeper** via `xmllint-wasm` and normalizes player records through a shared pipeline before emitting output.
+
+> **Scope note:** All conversion and validation paths are bound to `schema/players.xsd` (`<players>` / `<player>` records with `id`, `age`, `weight`, `height`, `date`, and `club` constraints). It is not a generic converter for arbitrary XML schemas.
+
+## Key Features
+
+- **Schema-bound validation:** Validates XML documents against `schema/players.xsd` using WebAssembly `xmllint`.
+- **Bidirectional conversions:** Supports `XML <-> JSON` and `XML <-> YAML`, plus standalone XML validation.
+- **Centralized pipeline (`Src/converters/pipeline.js`):** Shares normalization and XSD checks across both the CLI and HTTP server.
+- **Safe CLI behavior:** Prevents accidental output overwrites and exits non-zero when validation or conversion fails.
+- **Round-trip verification:** Checks parity across single- and multi-player fixtures.
+- **Minimalist web UI:** Native Node.js `http` server (`Src/server.mjs`) serving a high-contrast white/black interface (`public/index.html`, `public/app.js`) for direct text-area conversion and validation.
+
+## Tech Stack
+
+- **Runtime:** Node.js (ES Modules, `"type": "module"`)
+- **XML Parsing & Validation:** `fast-xml-parser` (`^5.12.2`), `xmllint-wasm` (`^5.3.0`)
+- **YAML Processing:** `js-yaml` (`^5.6.1`)
+- **Web Server & UI:** Node.js `node:http` (zero extra server dependencies), vanilla HTML/CSS/JS
+- **Tooling:** npm scripts, Git / GitHub
+
+## Project Structure
+
+```text
+Data_Format_Converter/
+├── .gitignore
+├── .vscode/
+│   └── settings.json
+├── package.json
+├── package-lock.json
+├── README.md
+├── public/
+│   ├── app.js                  # Client-side direction state, API calls, status output
+│   └── index.html              # Minimalist white/black converter UI
+├── samples/
+│   ├── players.xml             # Single-player valid fixture
+│   ├── players-multi.xml       # Multi-player valid fixture
+│   └── players-invalid-age.xml # Negative test fixture failing XSD age rules
+├── schema/
+│   └── players.xsd             # XSD schema contract for player records
+└── Src/
+    ├── cli.mjs                 # Command-line entry point
+    ├── roundtrip-check.mjs     # Round-trip parity test script
+    ├── server.mjs              # Native HTTP server + /api/convert endpoint
+    ├── converters/
+    │   ├── normalize.js        # Schema-aware normalization & array/attribute mapping
+    │   ├── pipeline.js         # Orchestrates parsing, normalization, XSD checks, serialization
+    │   ├── xml-json.js         # XML <-> JSON conversion helpers
+    │   └── xml-yaml.js         # XML <-> YAML conversion helpers
+    └── validator/
+        ├── validate-players.js # XSD validation wrapper using xmllint-wasm
+        └── validate-sample.mjs # Sample validation runner
