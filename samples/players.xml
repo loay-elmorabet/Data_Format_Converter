@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <players xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="players.xsd">
     <player id="P001">
-        <name>Aegon Targaryen</name>
+        <name>lewis</name>
         <age>44</age>
         <position>ST</position>
         <height>1.90</height>
         <weight>85</weight>
-        <club>Targaryen</club>
+        <club>mission fc</club>
         <date>2044-10-01</date>
     </player>
 </players>

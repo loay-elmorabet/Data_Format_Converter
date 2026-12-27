@@ -12,21 +12,18 @@ async function checkSample(samplePath) {
   const originalXml = await fs.readFile(samplePath, "utf8");
   await validatePlayersXml(originalXml, samplePath);
 
-  // 1. XML -> JSON -> XML
   const jsonText = await xmlToJsonValidated(originalXml, samplePath);
   const xmlFromJson = await jsonToXmlValidated(
     jsonText,
     `${samplePath}.json.xml`,
   );
 
-  // 2. XML -> YAML -> XML
   const yamlText = await xmlToYamlValidated(originalXml, samplePath);
   const xmlFromYaml = await yamlToXmlValidated(
     yamlText,
     `${samplePath}.yaml.xml`,
   );
 
-  // 3. JSON -> YAML -> XML
   const jsonParsed = JSON.parse(jsonText);
   const { dump, JSON_SCHEMA } = await import("js-yaml");
   const yamlFromJson = dump(jsonParsed, {
@@ -56,7 +53,6 @@ async function checkSample(samplePath) {
 await checkSample("samples/players.xml");
 await checkSample("samples/players-multi.xml");
 
-// Negative check: invalid age (15 fails minExclusive="15")
 const badJson = JSON.stringify({
   players: {
     player: [

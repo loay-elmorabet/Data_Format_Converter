@@ -12,10 +12,6 @@ const toDecimalString = (val) => {
   return Number.isFinite(num) ? str : str;
 };
 
-/**
- * Normalise un objet issu du parseur XML vers le format pivot JS attendu par JSON/YAML.
- * Conserve `height` et `weight` en chaînes décimales pour préserver la précision (ex. "1.90").
- */
 export function normalizePlayersObject(raw) {
   const playersNode = raw?.players ?? {};
   const rawPlayers = playersNode.player;
