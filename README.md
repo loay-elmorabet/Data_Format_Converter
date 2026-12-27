@@ -60,8 +60,6 @@ Data_Format_Converter/
 
 ## User Documentation
 
-> Run every command from the **project root** (`Data_Format_Converter/`) so relative schema paths such as `schema/players.xsd` resolve correctly.
-
 ### 1. Run Round-Trip Tests
 
 ```bash
@@ -74,36 +72,36 @@ npm test
 npm run convert -- --help
 ```
 
-Typical workflows:
+Typical workflows (run from the repository root so relative schema paths resolve cleanly):
 
-- Convert valid XML to JSON or YAML and validate it against `schema/players.xsd`.
-- Convert JSON or YAML back to XML. The command is rejected with a non-zero exit code if the resulting XML violates `players.xsd`.
-- Existing output files are not overwritten unless your CLI flags explicitly allow it.
+- Convert valid XML to JSON or YAML and validate against `schema/players.xsd`.
+- Convert JSON or YAML back to XML (rejected with a non-zero exit code if the resulting XML violates `players.xsd`).
+- Avoid overwriting existing output files unless explicitly allowed by your CLI flags.
 
 ### 3. Use the Web Interface
 
-1. Start the server. It uses port `3000` by default. Set `PORT` if that port is busy.
+1. Start the server (defaults to port 3000; override with `PORT` if busy):
 
    ```bash
    npm run web
    ```
 
-   PowerShell example on port `3001`:
+   PowerShell example on port 3001:
 
    ```powershell
    $env:PORT = 3001; npm run web
    ```
 
-2. Open http://localhost:3000 (or http://localhost:3001).
-3. Select a mode button: **XML -> JSON**, **JSON -> XML**, **XML -> YAML**, **YAML -> XML**, or **Validate XML**.
+2. Open `http://localhost:3000` (or `http://localhost:3001`).
+3. Select a mode button (`XML -> JSON`, `JSON -> XML`, `XML -> YAML`, `YAML -> XML`, or `Validate XML`).
 4. Paste your payload into the left editor and click **Convert & Validate**.
-5. Check the converted output on the right and the XSD status bar below it (`OK`, or `ERROR` with the validation details).
+5. Inspect the converted output on the right and the XSD status bar below (`OK` or `ERROR` with validation details).
 
 ## HTTP API Reference
 
 ### `POST /api/convert`
 
-**Request body (JSON):**
+Request body (JSON):
 
 ```json
 {
@@ -115,18 +113,14 @@ Typical workflows:
 
 Supported `direction` values: `xml-to-json`, `json-to-xml`, `xml-to-yaml`, `yaml-to-xml`, `validate-xml`.
 
-**Responses:**
-
 | Status | Meaning | Body |
-| :--- | :--- | :--- |
+|--------|---------|------|
 | `200` | Success | `{ "ok": true, "output": "..." }` |
-| `400` | Malformed JSON or unsupported direction | error message |
-| `422` | XSD validation or conversion failure | `{ "ok": false, "error": "..." }` |
+| `400` | Malformed JSON or unsupported direction | |
+| `422` | XSD or conversion failure | `{ "ok": false, "error": "..." }` |
 
 ## Limitations & Troubleshooting
 
-| Problem | Explanation / Fix |
-| :--- | :--- |
-| **Strict schema coupling** | Non-player XML documents fail XSD validation (`422` in the web UI). |
-| **Port conflicts (`EADDRINUSE`)** | Stop any running `node ./Src/server.mjs` instance, or set another port with `PORT`. |
-| **Working directory** | Always launch `npm test`, `npm run convert`, and `npm run web` from the project root. |
+- **Strict schema coupling:** Non-player XML documents fail XSD validation (`422` in the web UI).
+- **Port conflicts (`EADDRINUSE`):** Stop any running `node ./Src/server.mjs` instance or set another `PORT`.
+- **Working directory:** Always launch `npm test`, `npm run convert`, and `npm run web` from the project root.
