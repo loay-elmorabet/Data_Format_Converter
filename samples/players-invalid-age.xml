@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<players xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="players.xsd">
+     <player id="P005">
+        <name>Karim</name>
+        <age>14</age>
+        <position>ST</position>
+        <height>1.90</height>
+        <weight>200</weight>
+        <club>soccer fc</club>
+        <date>2044-10-01</date>
+    </player>
+</players>

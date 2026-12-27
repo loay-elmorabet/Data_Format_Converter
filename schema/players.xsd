@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+<xs:element name="players">
+    <xs:complexType>
+        <xs:sequence>
+            <xs:element name="player" type="PlayerType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:element>
+
+
+
+
+<xs:complexType name="PlayerType">
+<xs:sequence>
+<xs:element name="name" type="xs:string"/>
+<xs:element name="age" type="AgeType" />
+<xs:element name="position" type="xs:string"/>
+<xs:element name="height" type="xs:decimal"/>
+<xs:element name="weight" type="WeightType"/>
+<xs:element name="club" type="xs:string"/>
+<xs:element name="date" type="xs:date"/>
+</xs:sequence>
+<xs:attribute name="id" type="xs:string" use="required"/>
+</xs:complexType>
+
+<xs:simpleType name="AgeType">
+    <xs:restriction base="xs:integer">
+        <xs:minExclusive value="15"></xs:minExclusive>
+        <xs:maxInclusive value="50"></xs:maxInclusive>
+    </xs:restriction>
+</xs:simpleType>
+<xs:simpleType name="WeightType">
+    <xs:restriction base="xs:decimal">
+        <xs:minExclusive value="50"></xs:minExclusive>
+        <xs:maxInclusive value="105"></xs:maxInclusive>
+    </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

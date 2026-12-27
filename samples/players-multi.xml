@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<players xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../schema/players.xsd">
+    <player id="P001">
+        <name>alex</name>
+        <age>44</age>
+        <position>ST</position>
+        <height>1.90</height>
+        <weight>85</weight>
+        <club>victory fc</club>
+        <date>2000-10-01</date>
+    </player>
+    <player id="P002">
+        <name>mark</name>
+        <age>28</age>
+        <position>LW</position>
+        <height>1.84</height>
+        <weight>78.5</weight>
+        <club>united FC</club>
+        <date>2026-05-14</date>
+    </player>
+</players>
