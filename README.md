@@ -94,7 +94,7 @@ Typical workflows (run from the repository root so relative schema paths resolve
 
 2. Open `http://localhost:3000` (or `http://localhost:3001`).
 3. Select a mode button (`XML -> JSON`, `JSON -> XML`, `XML -> YAML`, `YAML -> XML`, or `Validate XML`).
-4. Paste your payload into the left editor and click **Convert & Validate**.
+4. Paste your payload into the left editor and click **Convert**.
 5. Inspect the converted output on the right and the XSD status bar below (`OK` or `ERROR` with validation details).
 
 ## HTTP API Reference
